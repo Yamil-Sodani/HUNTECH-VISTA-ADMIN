@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administrador de Tickets - Huntech</title>
+    <title>Admin Huntech - Gestión de Tickets</title>
     <style>
         * {
             margin: 0;
@@ -25,7 +25,7 @@
         /* SIDEBAR */
         .sidebar {
             width: 250px;
-            background: linear-gradient(135deg, #2d5016 0%, #4CAF50 100%);
+            background: linear-gradient(135deg, #2d5016 0%, #3d6b1f 100%);
             color: white;
             padding: 20px;
             position: fixed;
@@ -37,11 +37,17 @@
             margin-bottom: 30px;
             padding-bottom: 15px;
             border-bottom: 2px solid rgba(255,255,255,0.2);
+            text-align: center;
         }
 
         .sidebar-header h2 {
             font-size: 24px;
             font-weight: bold;
+        }
+
+        .logo-swords {
+            font-size: 32px;
+            margin-bottom: 10px;
         }
 
         .sidebar-menu {
@@ -78,7 +84,7 @@
 
         /* TOP BAR */
         .top-bar {
-            background-color: white;
+            background: linear-gradient(135deg, #d4af9a 0%, #e8dcc8 100%);
             padding: 20px;
             border-radius: 8px;
             margin-bottom: 20px;
@@ -103,7 +109,7 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background: #4CAF50;
+            background: #2d5016;
             color: white;
             display: flex;
             align-items: center;
@@ -124,7 +130,7 @@
             padding: 20px;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            border-left: 4px solid #4CAF50;
+            border-left: 4px solid #3d6b1f;
         }
 
         .stat-card h3 {
@@ -149,11 +155,7 @@
         }
 
         .stat-card.completed {
-            border-left-color: #4CAF50;
-        }
-
-        .stat-card.high-priority {
-            border-left-color: #f44336;
+            border-left-color: #3d6b1f;
         }
 
         /* TABS */
@@ -165,6 +167,7 @@
             padding: 10px;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
         }
 
         .tab-btn {
@@ -180,12 +183,12 @@
         }
 
         .tab-btn.active {
-            color: #4CAF50;
-            border-bottom-color: #4CAF50;
+            color: #3d6b1f;
+            border-bottom-color: #3d6b1f;
         }
 
         .tab-btn:hover {
-            color: #4CAF50;
+            color: #3d6b1f;
         }
 
         /* FILTERS */
@@ -225,8 +228,8 @@
         .filter-group select:focus,
         .filter-group input:focus {
             outline: none;
-            border-color: #4CAF50;
-            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
+            border-color: #3d6b1f;
+            box-shadow: 0 0 0 2px rgba(61, 107, 31, 0.1);
         }
 
         /* TABLE */
@@ -290,7 +293,7 @@
 
         .badge.resolved {
             background-color: #e8f5e9;
-            color: #388e3c;
+            color: #2d5016;
         }
 
         .badge.priority-high {
@@ -325,21 +328,39 @@
         }
 
         .btn-primary {
-            background-color: #4CAF50;
+            background-color: #3d6b1f;
             color: white;
         }
 
         .btn-primary:hover {
-            background-color: #388e3c;
+            background-color: #2d5016;
         }
 
         .btn-secondary {
-            background-color: #e0e0e0;
+            background-color: #d4af9a;
             color: #333;
         }
 
         .btn-secondary:hover {
-            background-color: #d0d0d0;
+            background-color: #c4a090;
+        }
+
+        .btn-success {
+            background-color: #3d6b1f;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #2d5016;
+        }
+
+        .btn-info {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background-color: #1976d2;
         }
 
         /* MODAL */
@@ -364,9 +385,11 @@
             background: white;
             border-radius: 8px;
             padding: 30px;
-            max-width: 500px;
+            max-width: 600px;
             width: 90%;
             box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            max-height: 80vh;
+            overflow-y: auto;
         }
 
         .modal-header {
@@ -400,7 +423,8 @@
         }
 
         .form-group select,
-        .form-group textarea {
+        .form-group textarea,
+        .form-group input {
             width: 100%;
             padding: 10px;
             border: 1px solid #ddd;
@@ -410,10 +434,11 @@
         }
 
         .form-group select:focus,
-        .form-group textarea:focus {
+        .form-group textarea:focus,
+        .form-group input:focus {
             outline: none;
-            border-color: #4CAF50;
-            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+            border-color: #3d6b1f;
+            box-shadow: 0 0 0 3px rgba(61, 107, 31, 0.1);
         }
 
         .modal-footer {
@@ -433,51 +458,106 @@
             color: #999;
         }
 
-        /* REPORTS */
-        .reports-section {
-            display: none;
-        }
-
-        .reports-section.active {
-            display: block;
-        }
-
-        .report-card {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-
-        .report-card h3 {
-            color: #2d5016;
-            margin-bottom: 15px;
-        }
-
-        .report-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-        }
-
-        .report-item {
+        .ticket-details {
             background: #f5f5f5;
             padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .ticket-details p {
+            margin-bottom: 8px;
+        }
+
+        .ticket-details strong {
+            color: #2d5016;
+        }
+
+        .report-section {
+            background: #f0f8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3d6b1f;
+        }
+
+        .report-section h3 {
+            color: #2d5016;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .report-content {
+            background: white;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .report-content p {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .report-content strong {
+            color: #2d5016;
+        }
+
+        .report-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .report-stat {
+            background: white;
+            padding: 10px;
             border-radius: 4px;
             text-align: center;
         }
 
-        .report-item .value {
-            font-size: 24px;
-            font-weight: bold;
-            color: #4CAF50;
+        .report-stat label {
+            font-size: 12px;
+            color: #666;
+            display: block;
         }
 
-        .report-item .label {
-            color: #999;
-            font-size: 12px;
-            margin-top: 5px;
+        .report-stat span {
+            font-size: 20px;
+            font-weight: bold;
+            color: #3d6b1f;
+            display: block;
+        }
+
+        /* NOTIFICATION */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #3d6b1f;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            display: none;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
         }
 
         /* RESPONSIVE */
@@ -536,34 +616,6 @@
                 width: 95%;
             }
         }
-
-        .notification {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #4CAF50;
-            color: white;
-            padding: 15px 20px;
-            border-radius: 4px;
-            display: none;
-            z-index: 2000;
-            animation: slideIn 0.3s ease;
-        }
-
-        .notification.show {
-            display: block;
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
     </style>
 </head>
 <body>
@@ -571,15 +623,15 @@
         <!-- SIDEBAR -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                <h2>🎯 Huntech</h2>
+                <div class="logo-swords">⚔️</div>
+                <h2>Huntech</h2>
                 <p style="font-size: 12px; opacity: 0.8; margin-top: 5px;">Admin Panel</p>
             </div>
             <ul class="sidebar-menu">
                 <li><a class="active" onclick="switchTab('dashboard')">📊 Dashboard</a></li>
                 <li><a onclick="switchTab('tickets')">🎫 Gestionar Tickets</a></li>
-                <li><a onclick="switchTab('reports')">📈 Reportes</a></li>
+                <li><a onclick="switchTab('reports')">📋 Reportes</a></li>
                 <li><a onclick="switchTab('technicians')">👨‍💼 Técnicos</a></li>
-                <li><a onclick="switchTab('settings')">⚙️ Configuración</a></li>
             </ul>
         </aside>
 
@@ -587,39 +639,37 @@
         <main class="main-content">
             <!-- TOP BAR -->
             <div class="top-bar">
-                <h1>Centro de Administración</h1>
+                <h1>⚔️ Centro de Administración Huntech</h1>
                 <div class="user-info">
                     <div>
-                        <p style="font-size: 14px; font-weight: 600;">Admin</p>
-                        <p style="font-size: 12px; color: #999;">Administrador General</p>
+                        <p style="font-size: 14px; font-weight: 600;">Administrador</p>
+                        <p style="font-size: 12px; color: #555;">Panel de Control</p>
                     </div>
                     <div class="user-avatar">A</div>
                 </div>
             </div>
 
             <!-- DASHBOARD TAB -->
-            <div id="dashboard" class="dashboard-section active">
-                <!-- STATS -->
+            <div id="dashboard" class="dashboard-section">
                 <div class="stats-container">
                     <div class="stat-card">
                         <h3>Total de Tickets</h3>
-                        <div class="stat-value">5</div>
+                        <div class="stat-value" id="totalTickets">10</div>
                     </div>
                     <div class="stat-card pending">
                         <h3>Pendientes</h3>
-                        <div class="stat-value">2</div>
+                        <div class="stat-value" id="pendingTickets">5</div>
                     </div>
                     <div class="stat-card in-progress">
                         <h3>En Progreso</h3>
-                        <div class="stat-value">2</div>
+                        <div class="stat-value" id="inProgressTickets">2</div>
                     </div>
                     <div class="stat-card completed">
                         <h3>Resueltos</h3>
-                        <div class="stat-value">1</div>
+                        <div class="stat-value" id="resolvedTickets">3</div>
                     </div>
                 </div>
 
-                <!-- QUICK ACTIONS -->
                 <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px;">
                     <h3 style="color: #2d5016; margin-bottom: 15px;">Acciones Rápidas</h3>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -634,12 +684,11 @@
             <div id="tickets" class="tickets-section" style="display: none;">
                 <div class="tabs">
                     <button class="tab-btn active" onclick="filterTickets('all')">Todos</button>
-                    <button class="tab-btn" onclick="filterTickets('open')">Abiertos</button>
+                    <button class="tab-btn" onclick="filterTickets('open')">Pendientes</button>
                     <button class="tab-btn" onclick="filterTickets('in-progress')">En Progreso</button>
                     <button class="tab-btn" onclick="filterTickets('resolved')">Resueltos</button>
                 </div>
 
-                <!-- FILTERS -->
                 <div class="filter-bar">
                     <div class="filter-group">
                         <label>Buscar</label>
@@ -649,7 +698,7 @@
                         <label>Estado</label>
                         <select id="statusFilter" onchange="filterTickets()">
                             <option value="">Todos</option>
-                            <option value="open">Abierto</option>
+                            <option value="open">Pendiente</option>
                             <option value="in-progress">En Progreso</option>
                             <option value="resolved">Resuelto</option>
                         </select>
@@ -665,7 +714,6 @@
                     </div>
                 </div>
 
-                <!-- TABLE -->
                 <div class="table-container">
                     <table id="ticketsTable">
                         <thead>
@@ -679,76 +727,26 @@
                                 <th>Acciones</th>
                             </tr>
                         </thead>
-                        <tbody id="tableBody">
-                            <!-- Datos dinámicos -->
-                        </tbody>
+                        <tbody id="tableBody"></tbody>
                     </table>
                 </div>
             </div>
 
             <!-- REPORTS TAB -->
             <div id="reports" class="reports-section" style="display: none;">
-                <div class="report-card">
-                    <h3>📊 Resumen General</h3>
-                    <div class="report-grid">
-                        <div class="report-item">
-                            <div class="value">5</div>
-                            <div class="label">Total Tickets</div>
-                        </div>
-                        <div class="report-item">
-                            <div class="value">40%</div>
-                            <div class="label">Resueltos</div>
-                        </div>
-                        <div class="report-item">
-                            <div class="value">40%</div>
-                            <div class="label">En Progreso</div>
-                        </div>
-                        <div class="report-item">
-                            <div class="value">20%</div>
-                            <div class="label">Pendientes</div>
-                        </div>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="filterReports('all')">Todos</button>
+                    <button class="tab-btn" onclick="filterReports('resolved')">Tickets Resueltos</button>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label>Buscar Reporte</label>
+                        <input type="text" id="reportSearchInput" placeholder="ID de ticket o cliente..." onkeyup="filterReports()">
                     </div>
                 </div>
 
-                <div class="report-card">
-                    <h3>👨‍💼 Desempeño de Técnicos</h3>
-                    <div class="report-grid">
-                        <div class="report-item">
-                            <div class="value">2</div>
-                            <div class="label">Juan Pérez</div>
-                        </div>
-                        <div class="report-item">
-                            <div class="value">1</div>
-                            <div class="label">María García</div>
-                        </div>
-                        <div class="report-item">
-                            <div class="value">2</div>
-                            <div class="label">Carlos López</div>
-                        </div>
-                        <div class="report-item">
-                            <div class="value">0</div>
-                            <div class="label">Ana Martínez</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="report-card">
-                    <h3>⏱️ Tiempo Promedio de Resolución</h3>
-                    <div class="report-grid">
-                        <div class="report-item">
-                            <div class="value">2.4h</div>
-                            <div class="label">Promedio</div>
-                        </div>
-                        <div class="report-item">
-                            <div class="value">1h</div>
-                            <div class="label">Más Rápido</div>
-                        </div>
-                        <div class="report-item">
-                            <div class="value">4h</div>
-                            <div class="label">Más Lento</div>
-                        </div>
-                    </div>
-                </div>
+                <div id="reportsContainer"></div>
             </div>
 
             <!-- TECHNICIANS TAB -->
@@ -802,42 +800,22 @@
                     </table>
                 </div>
             </div>
-
-            <!-- SETTINGS TAB -->
-            <div id="settings" class="settings-section" style="display: none;">
-                <div style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-                    <h2 style="color: #2d5016; margin-bottom: 20px;">Configuración</h2>
-                    <div class="form-group">
-                        <label>Nombre de Empresa</label>
-                        <input type="text" value="Huntech Solutions" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
-                    </div>
-                    <div class="form-group">
-                        <label>Email de Contacto</label>
-                        <input type="email" value="admin@huntech.com" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
-                    </div>
-                    <div class="form-group">
-                        <label>Teléfono</label>
-                        <input type="tel" value="+34 900 123 456" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
-                    </div>
-                    <button class="btn-primary" onclick="showNotification('Configuración guardada correctamente')">Guardar Cambios</button>
-                </div>
-            </div>
         </main>
     </div>
 
-    <!-- MODAL PARA ASIGNAR TICKET -->
-    <div id="assignModal" class="modal">
+    <!-- MODAL ASIGNAR TICKET -->
+    <div id="assignTicketModal" class="modal">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <button class="close-btn" onclick="closeTicketModal()">&times;</button>
             <div class="modal-header">
-                <h2>Asignar Ticket</h2>
-                <p id="ticketInfo"></p>
+                <h2>Asignar Ticket a Técnico</h2>
             </div>
+            <div id="ticketDetailsContainer"></div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label>Técnico Disponible</label>
+                    <label>Seleccionar Técnico</label>
                     <select id="technicianSelect">
-                        <option value="">Selecciona un técnico...</option>
+                        <option value="">-- Selecciona un técnico --</option>
                         <option value="Juan Pérez">Juan Pérez - Soporte Técnico</option>
                         <option value="María García">María García - Instalaciones</option>
                         <option value="Carlos López">Carlos López - Mantenimiento</option>
@@ -845,13 +823,28 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Nota (Opcional)</label>
-                    <textarea id="noteField" rows="3" placeholder="Añade notas adicionales para el técnico..."></textarea>
+                    <label>Notas (Opcional)</label>
+                    <textarea id="ticketNoteField" rows="3" placeholder="Añade instrucciones especiales..."></textarea>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
-                <button class="btn-primary" onclick="confirmAssignment()">Asignar</button>
+                <button class="btn-secondary" onclick="closeTicketModal()">Cancelar</button>
+                <button class="btn-primary" onclick="confirmTicketAssignment()">Asignar Ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VER REPORTE -->
+    <div id="viewReportModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeReportModal()">&times;</button>
+            <div class="modal-header">
+                <h2>Reporte del Ticket</h2>
+            </div>
+            <div id="reportDetailsContainer"></div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="printReport()">Imprimir</button>
+                <button class="btn-secondary" onclick="closeReportModal()">Cerrar</button>
             </div>
         </div>
     </div>
@@ -860,64 +853,47 @@
     <div id="notification" class="notification"></div>
 
     <script>
-        // DATOS DE TICKETS
         let tickets = [
-            {
-                id: 'TK-001',
-                description: 'Problema de conectividad en red',
-                client: 'Empresa ABC',
-                status: 'open',
-                priority: 'high',
-                assigned: 'Sin asignar',
-                date: '2024-01-18'
-            },
-            {
-                id: 'TK-002',
-                description: 'Instalación de servidor',
-                client: 'Empresa XYZ',
-                status: 'in-progress',
-                priority: 'medium',
-                assigned: 'Juan Pérez',
-                date: '2024-01-17'
-            },
-            {
-                id: 'TK-003',
-                description: 'Mantenimiento preventivo',
-                client: 'Empresa DEF',
-                status: 'open',
-                priority: 'low',
-                assigned: 'Sin asignar',
-                date: '2024-01-18'
-            },
-            {
-                id: 'TK-004',
-                description: 'Consultoría de seguridad',
-                client: 'Empresa GHI',
-                status: 'in-progress',
-                priority: 'high',
-                assigned: 'Carlos López',
-                date: '2024-01-16'
-            },
-            {
-                id: 'TK-005',
-                description: 'Configuración de backup',
-                client: 'Empresa JKL',
-                status: 'resolved',
-                priority: 'medium',
-                assigned: 'María García',
-                date: '2024-01-15'
-            }
+            // PENDIENTES
+            { id: 'TK-001', description: 'Problema de conectividad en red', client: 'Empresa ABC', status: 'open', priority: 'high', assigned: 'Sin asignar', date: '2024-01-18', technician: null, notes: '' },
+            { id: 'TK-002', description: 'Error en correo electrónico', client: 'Empresa XYZ', status: 'open', priority: 'medium', assigned: 'Sin asignar', date: '2024-01-18', technician: null, notes: '' },
+            { id: 'TK-003', description: 'Backup no se realiza', client: 'Empresa DEF', status: 'open', priority: 'high', assigned: 'Sin asignar', date: '2024-01-17', technician: null, notes: '' },
+            { id: 'TK-004', description: 'Lentitud en sistema', client: 'Empresa GHI', status: 'open', priority: 'medium', assigned: 'Sin asignar', date: '2024-01-17', technician: null, notes: '' },
+            { id: 'TK-005', description: 'Acceso denegado a carpetas', client: 'Empresa JKL', status: 'open', priority: 'low', assigned: 'Sin asignar', date: '2024-01-16', technician: null, notes: '' },
+            // EN PROGRESO
+            { id: 'TK-006', description: 'Instalación de servidor', client: 'Empresa MNO', status: 'in-progress', priority: 'medium', assigned: 'Juan Pérez', date: '2024-01-15', technician: 'Juan Pérez', notes: 'En instalación actualmente' },
+            { id: 'TK-007', description: 'Mantenimiento preventivo', client: 'Empresa PQR', status: 'in-progress', priority: 'low', assigned: 'Carlos López', date: '2024-01-15', technician: 'Carlos López', notes: 'Revisando componentes' },
+            // RESUELTOS
+            { id: 'TK-008', description: 'Configuración de backup', client: 'Empresa STU', status: 'resolved', priority: 'medium', assigned: 'María García', date: '2024-01-10', technician: 'María García', notes: 'Backup configurado correctamente', resolvedDate: '2024-01-14' },
+            { id: 'TK-009', description: 'Consultoría de seguridad', client: 'Empresa VWX', status: 'resolved', priority: 'high', assigned: 'Ana Martínez', date: '2024-01-09', technician: 'Ana Martínez', notes: 'Auditoría completada', resolvedDate: '2024-01-13' },
+            { id: 'TK-010', description: 'Actualización de licencias', client: 'Empresa YZA', status: 'resolved', priority: 'medium', assigned: 'Juan Pérez', date: '2024-01-08', technician: 'Juan Pérez', notes: 'Todas las licencias actualizadas', resolvedDate: '2024-01-12' }
         ];
 
         let currentTicketId = null;
+        let currentReportId = null;
 
-        // INICIALIZAR TABLA
-        function initTable() {
-            renderTable(tickets);
+        // INICIALIZAR
+        function initDashboard() {
+            updateStats();
+            renderTicketsTable(tickets);
+            renderReports();
         }
 
-        // RENDERIZAR TABLA
-        function renderTable(data) {
+        // ACTUALIZAR ESTADÍSTICAS
+        function updateStats() {
+            const total = tickets.length;
+            const pending = tickets.filter(t => t.status === 'open').length;
+            const inProgress = tickets.filter(t => t.status === 'in-progress').length;
+            const resolved = tickets.filter(t => t.status === 'resolved').length;
+
+            document.getElementById('totalTickets').textContent = total;
+            document.getElementById('pendingTickets').textContent = pending;
+            document.getElementById('inProgressTickets').textContent = inProgress;
+            document.getElementById('resolvedTickets').textContent = resolved;
+        }
+
+        // RENDERIZAR TABLA DE TICKETS
+        function renderTicketsTable(data) {
             const tbody = document.getElementById('tableBody');
             tbody.innerHTML = '';
 
@@ -932,12 +908,52 @@
                     <td>${ticket.assigned}</td>
                     <td>
                         <div class="btn-group">
-                            <button class="btn-primary" onclick="openAssignModal('${ticket.id}')">Asignar</button>
-                            <button class="btn-secondary" onclick="viewTicket('${ticket.id}')">Ver</button>
+                            ${ticket.status !== 'resolved' ? `<button class="btn-primary" onclick="openTicketModal('${ticket.id}')">Asignar</button>` : ''}
+                            ${ticket.status === 'resolved' ? `<button class="btn-info" onclick="openReportModal('${ticket.id}')">Ver Reporte</button>` : ''}
                         </div>
                     </td>
                 `;
                 tbody.appendChild(row);
+            });
+        }
+
+        // RENDERIZAR REPORTES
+        function renderReports() {
+            const container = document.getElementById('reportsContainer');
+            const resolvedTickets = tickets.filter(t => t.status === 'resolved');
+
+            if (resolvedTickets.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #999;">No hay tickets resueltos con reportes disponibles.</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+            resolvedTickets.forEach(ticket => {
+                const reportCard = document.createElement('div');
+                reportCard.className = 'report-section';
+                reportCard.innerHTML = `
+                    <h3>Reporte - ${ticket.id}</h3>
+                    <div class="report-content">
+                        <p><strong>Ticket:</strong> ${ticket.id}</p>
+                        <p><strong>Cliente:</strong> ${ticket.client}</p>
+                        <p><strong>Descripción:</strong> ${ticket.description}</p>
+                        <p><strong>Técnico Responsable:</strong> ${ticket.technician}</p>
+                        <p><strong>Fecha Resolución:</strong> ${ticket.resolvedDate}</p>
+                        <p><strong>Solución Aplicada:</strong> ${ticket.notes}</p>
+                    </div>
+                    <div class="report-stats">
+                        <div class="report-stat">
+                            <label>Duración</label>
+                            <span>4 días</span>
+                        </div>
+                        <div class="report-stat">
+                            <label>Estado</label>
+                            <span style="color: #3d6b1f;">Completado</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="openReportModal('${ticket.id}')">Ver Detalles Completos</button>
+                `;
+                container.appendChild(reportCard);
             });
         }
 
@@ -948,9 +964,9 @@
             if (type && type !== 'all') {
                 filtered = tickets.filter(t => t.status === type);
             } else {
-                const search = document.getElementById('searchInput')?.value.toLowerCase();
-                const status = document.getElementById('statusFilter')?.value;
-                const priority = document.getElementById('priorityFilter')?.value;
+                const search = document.getElementById('searchInput')?.value.toLowerCase() || '';
+                const status = document.getElementById('statusFilter')?.value || '';
+                const priority = document.getElementById('priorityFilter')?.value || '';
 
                 if (search) {
                     filtered = filtered.filter(t => 
@@ -966,42 +982,92 @@
                 }
             }
 
-            renderTable(filtered);
-            updateActiveTab(type);
+            renderTicketsTable(filtered);
         }
 
-        // ACTUALIZAR TAB ACTIVA
-        function updateActiveTab(type) {
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
+        // FILTRAR REPORTES
+        function filterReports(type = 'all') {
+            let filtered = tickets.filter(t => t.status === 'resolved');
+
             if (type && type !== 'all') {
-                event.target.classList.add('active');
+                filtered = tickets.filter(t => t.status === 'resolved');
             } else {
-                document.querySelector('.tab-btn').classList.add('active');
+                const search = document.getElementById('reportSearchInput')?.value.toLowerCase() || '';
+
+                if (search) {
+                    filtered = filtered.filter(t => 
+                        t.id.toLowerCase().includes(search) || 
+                        t.client.toLowerCase().includes(search)
+                    );
+                }
             }
+
+            renderReports();
         }
 
-        // ABRIR MODAL DE ASIGNACIÓN
-        function openAssignModal(ticketId) {
+        // ABRIR MODAL ASIGNAR TICKET
+        function openTicketModal(ticketId) {
             currentTicketId = ticketId;
             const ticket = tickets.find(t => t.id === ticketId);
-            document.getElementById('ticketInfo').textContent = `${ticket.id} - ${ticket.description}`;
+            document.getElementById('ticketDetailsContainer').innerHTML = `
+                <div class="ticket-details">
+                    <p><strong>Ticket:</strong> ${ticket.id}</p>
+                    <p><strong>Descripción:</strong> ${ticket.description}</p>
+                    <p><strong>Cliente:</strong> ${ticket.client}</p>
+                    <p><strong>Prioridad:</strong> ${getPriorityLabel(ticket.priority)}</p>
+                    <p><strong>Fecha Creación:</strong> ${ticket.date}</p>
+                </div>
+            `;
             document.getElementById('technicianSelect').value = '';
-            document.getElementById('noteField').value = '';
-            document.getElementById('assignModal').classList.add('active');
+            document.getElementById('ticketNoteField').value = '';
+            document.getElementById('assignTicketModal').classList.add('active');
         }
 
-        // CERRAR MODAL
-        function closeModal() {
-            document.getElementById('assignModal').classList.remove('active');
+        // ABRIR MODAL VER REPORTE
+        function openReportModal(ticketId) {
+            currentReportId = ticketId;
+            const ticket = tickets.find(t => t.id === ticketId);
+            
+            const reportHTML = `
+                <div class="ticket-details">
+                    <p><strong>ID Ticket:</strong> ${ticket.id}</p>
+                    <p><strong>Cliente:</strong> ${ticket.client}</p>
+                    <p><strong>Descripción Problema:</strong> ${ticket.description}</p>
+                    <p><strong>Técnico Asignado:</strong> ${ticket.technician}</p>
+                    <p><strong>Fecha Creación:</strong> ${ticket.date}</p>
+                    <p><strong>Fecha Resolución:</strong> ${ticket.resolvedDate}</p>
+                    <p><strong>Prioridad:</strong> ${getPriorityLabel(ticket.priority)}</p>
+                </div>
+                <div style="background: #f0f8f0; padding: 15px; border-radius: 4px; margin-top: 15px;">
+                    <h4 style="color: #2d5016; margin-bottom: 10px;">Solución Aplicada</h4>
+                    <p style="font-size: 14px;">${ticket.notes}</p>
+                </div>
+                <div style="background: #e3f2fd; padding: 15px; border-radius: 4px; margin-top: 15px;">
+                    <h4 style="color: #1976d2; margin-bottom: 10px;">Estadísticas</h4>
+                    <p style="font-size: 14px;"><strong>Tiempo Resolución:</strong> 4 días</p>
+                    <p style="font-size: 14px;"><strong>Estado:</strong> <span style="color: #3d6b1f; font-weight: bold;">Completado</span></p>
+                </div>
+            `;
+            
+            document.getElementById('reportDetailsContainer').innerHTML = reportHTML;
+            document.getElementById('viewReportModal').classList.add('active');
+        }
+
+        // CERRAR MODAL TICKET
+        function closeTicketModal() {
+            document.getElementById('assignTicketModal').classList.remove('active');
             currentTicketId = null;
         }
 
-        // CONFIRMAR ASIGNACIÓN
-        function confirmAssignment() {
+        // CERRAR MODAL REPORTE
+        function closeReportModal() {
+            document.getElementById('viewReportModal').classList.remove('active');
+            currentReportId = null;
+        }
+
+        // CONFIRMAR ASIGNACIÓN TICKET
+        function confirmTicketAssignment() {
             const technician = document.getElementById('technicianSelect').value;
-            const note = document.getElementById('noteField').value;
 
             if (!technician) {
                 alert('Por favor selecciona un técnico');
@@ -1010,42 +1076,63 @@
 
             const ticket = tickets.find(t => t.id === currentTicketId);
             ticket.assigned = technician;
+            ticket.technician = technician;
+            ticket.notes = document.getElementById('ticketNoteField').value;
             if (ticket.status === 'open') {
                 ticket.status = 'in-progress';
             }
 
-            renderTable(tickets);
-            closeModal();
-            showNotification(`Ticket ${currentTicketId} asignado a ${technician}`);
+            updateStats();
+            renderTicketsTable(tickets);
+            closeTicketModal();
+            showNotification(`✓ Ticket ${currentTicketId} asignado a ${technician}`);
         }
 
-        // VER TICKET
-        function viewTicket(ticketId) {
-            const ticket = tickets.find(t => t.id === ticketId);
-            alert(`
-Ticket: ${ticket.id}
-Descripción: ${ticket.description}
-Cliente: ${ticket.client}
-Estado: ${getStatusLabel(ticket.status)}
-Prioridad: ${getPriorityLabel(ticket.priority)}
-Asignado a: ${ticket.assigned}
-Fecha: ${ticket.date}
+        // IMPRIMIR REPORTE
+        function printReport() {
+            const ticket = tickets.find(t => t.id === currentReportId);
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Reporte - ${ticket.id}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        h1 { color: #2d5016; }
+                        .section { margin: 20px 0; padding: 15px; background: #f5f5f5; border-left: 4px solid #3d6b1f; }
+                        p { margin: 8px 0; }
+                        strong { color: #2d5016; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Reporte de Ticket - ${ticket.id}</h1>
+                    <div class="section">
+                        <p><strong>Cliente:</strong> ${ticket.client}</p>
+                        <p><strong>Descripción Problema:</strong> ${ticket.description}</p>
+                        <p><strong>Técnico Responsable:</strong> ${ticket.technician}</p>
+                        <p><strong>Fecha Creación:</strong> ${ticket.date}</p>
+                        <p><strong>Fecha Resolución:</strong> ${ticket.resolvedDate}</p>
+                    </div>
+                    <div class="section">
+                        <h3>Solución Aplicada</h3>
+                        <p>${ticket.notes}</p>
+                    </div>
+                    <p style="margin-top: 30px; font-size: 12px; color: #999;">Generado por Huntech Admin - ${new Date().toLocaleDateString()}</p>
+                </body>
+                </html>
             `);
+            printWindow.print();
         }
 
         // CAMBIAR TAB
         function switchTab(tabName) {
-            document.querySelectorAll('.dashboard-section, .tickets-section, .reports-section, .technicians-section, .settings-section').forEach(el => {
+            document.querySelectorAll('[class$="-section"]').forEach(el => {
                 el.style.display = 'none';
-                el.classList.remove('active');
             });
 
             const tabElement = document.getElementById(tabName);
             if (tabElement) {
                 tabElement.style.display = 'block';
-                if (tabElement.classList) {
-                    tabElement.classList.add('active');
-                }
             }
 
             document.querySelectorAll('.sidebar-menu a').forEach(link => {
@@ -1053,8 +1140,11 @@ Fecha: ${ticket.date}
             });
             event.target.classList.add('active');
 
-            if (tabName === 'tickets') {
-                initTable();
+            if (tabName === 'dashboard') {
+                updateStats();
+            }
+            if (tabName === 'reports') {
+                renderReports();
             }
         }
 
@@ -1070,33 +1160,25 @@ Fecha: ${ticket.date}
 
         // FUNCIONES AUXILIARES
         function getStatusLabel(status) {
-            const labels = {
-                'open': 'Abierto',
-                'in-progress': 'En Progreso',
-                'resolved': 'Resuelto'
-            };
+            const labels = { 'open': 'Pendiente', 'in-progress': 'En Progreso', 'resolved': 'Resuelto' };
             return labels[status] || status;
         }
 
         function getPriorityLabel(priority) {
-            const labels = {
-                'high': 'Alta',
-                'medium': 'Media',
-                'low': 'Baja'
-            };
+            const labels = { 'high': 'Alta', 'medium': 'Media', 'low': 'Baja' };
             return labels[priority] || priority;
         }
 
         // CERRAR MODAL AL CLICKEAR FUERA
         window.onclick = function(event) {
-            const modal = document.getElementById('assignModal');
-            if (event.target === modal) {
-                closeModal();
-            }
+            const ticketModal = document.getElementById('assignTicketModal');
+            const reportModal = document.getElementById('viewReportModal');
+            if (event.target === ticketModal) closeTicketModal();
+            if (event.target === reportModal) closeReportModal();
         }
 
         // INICIALIZAR
-        document.addEventListener('DOMContentLoaded', initTable);
+        document.addEventListener('DOMContentLoaded', initDashboard);
     </script>
 </body>
 </html>
