@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador de Tickets - Huntech</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #2d5016 0%, #4CAF50 100%);
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .sidebar-header h2 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar-menu a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: rgba(255,255,255,0.2);
+            padding-left: 20px;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 250px;
+            flex: 1;
+            padding: 20px;
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .top-bar h1 {
+            color: #2d5016;
+            font-size: 28px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #4CAF50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* STATS */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #4CAF50;
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2d5016;
+        }
+
+        .stat-card.pending {
+            border-left-color: #ff9800;
+        }
+
+        .stat-card.in-progress {
+            border-left-color: #2196F3;
+        }
+
+        .stat-card.completed {
+            border-left-color: #4CAF50;
+        }
+
+        .stat-card.high-priority {
+            border-left-color: #f44336;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #4CAF50;
+            border-bottom-color: #4CAF50;
+        }
+
+        .tab-btn:hover {
+            color: #4CAF50;
+        }
+
+        /* FILTERS */
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            min-width: 150px;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
+        }
+
+        /* TABLE */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #f9f9f9;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #2d5016;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background-color: #fafafa;
+        }
+
+        .ticket-id {
+            font-weight: 600;
+            color: #2d5016;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge.open {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge.in-progress {
+            background-color: #fff3e0;
+            color: #f57c00;
+        }
+
+        .badge.resolved {
+            background-color: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .badge.priority-high {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+
+        .badge.priority-medium {
+            background-color: #fff3e0;
+            color: #e65100;
+        }
+
+        .badge.priority-low {
+            background-color: #e3f2fd;
+            color: #0277bd;
+        }
+
+        /* BUTTONS */
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #388e3c;
+        }
+
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d0d0d0;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #2d5016;
+            margin-bottom: 5px;
+        }
+
+        .modal-header p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        /* REPORTS */
+        .reports-section {
+            display: none;
+        }
+
+        .reports-section.active {
+            display: block;
+        }
+
+        .report-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .report-card h3 {
+            color: #2d5016;
+            margin-bottom: 15px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .report-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .report-item .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .report-item .label {
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-content {
+                margin-left: 200px;
+                padding: 15px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-bar {
+                flex-direction: column;
+            }
+
+            .filter-group select,
+            .filter-group input {
+                min-width: 100%;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                width: 150px;
+            }
+
+            .main-content {
+                margin-left: 150px;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 700px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            display: none;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎯 Huntech</h2>
+                <p style="font-size: 12px; opacity: 0.8; margin-top: 5px;">Admin Panel</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a class="active" onclick="switchTab('dashboard')">📊 Dashboard</a></li>
+                <li><a onclick="switchTab('tickets')">🎫 Gestionar Tickets</a></li>
+                <li><a onclick="switchTab('reports')">📈 Reportes</a></li>
+                <li><a onclick="switchTab('technicians')">👨‍💼 Técnicos</a></li>
+                <li><a onclick="switchTab('settings')">⚙️ Configuración</a></li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP BAR -->
+            <div class="top-bar">
+                <h1>Centro de Administración</h1>
+                <div class="user-info">
+                    <div>
+                        <p style="font-size: 14px; font-weight: 600;">Admin</p>
+                        <p style="font-size: 12px; color: #999;">Administrador General</p>
+                    </div>
+                    <div class="user-avatar">A</div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD TAB -->
+            <div id="dashboard" class="dashboard-section active">
+                <!-- STATS -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Total de Tickets</h3>
+                        <div class="stat-value">5</div>
+                    </div>
+                    <div class="stat-card pending">
+                        <h3>Pendientes</h3>
+                        <div class="stat-value">2</div>
+                    </div>
+                    <div class="stat-card in-progress">
+                        <h3>En Progreso</h3>
+                        <div class="stat-value">2</div>
+                    </div>
+                    <div class="stat-card completed">
+                        <h3>Resueltos</h3>
+                        <div class="stat-value">1</div>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px;">
+                    <h3 style="color: #2d5016; margin-bottom: 15px;">Acciones Rápidas</h3>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn-primary" onclick="switchTab('tickets')">Asignar Tickets</button>
+                        <button class="btn-secondary" onclick="switchTab('reports')">Ver Reportes</button>
+                        <button class="btn-secondary" onclick="switchTab('technicians')">Ver Técnicos</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TICKETS TAB -->
+            <div id="tickets" class="tickets-section" style="display: none;">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="filterTickets('all')">Todos</button>
+                    <button class="tab-btn" onclick="filterTickets('open')">Abiertos</button>
+                    <button class="tab-btn" onclick="filterTickets('in-progress')">En Progreso</button>
+                    <button class="tab-btn" onclick="filterTickets('resolved')">Resueltos</button>
+                </div>
+
+                <!-- FILTERS -->
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label>Buscar</label>
+                        <input type="text" id="searchInput" placeholder="ID o descripción..." onkeyup="filterTickets()">
+                    </div>
+                    <div class="filter-group">
+                        <label>Estado</label>
+                        <select id="statusFilter" onchange="filterTickets()">
+                            <option value="">Todos</option>
+                            <option value="open">Abierto</option>
+                            <option value="in-progress">En Progreso</option>
+                            <option value="resolved">Resuelto</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Prioridad</label>
+                        <select id="priorityFilter" onchange="filterTickets()">
+                            <option value="">Todos</option>
+                            <option value="high">Alta</option>
+                            <option value="medium">Media</option>
+                            <option value="low">Baja</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-container">
+                    <table id="ticketsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Descripción</th>
+                                <th>Cliente</th>
+                                <th>Estado</th>
+                                <th>Prioridad</th>
+                                <th>Técnico Asignado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Datos dinámicos -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- REPORTS TAB -->
+            <div id="reports" class="reports-section" style="display: none;">
+                <div class="report-card">
+                    <h3>📊 Resumen General</h3>
+                    <div class="report-grid">
+                        <div class="report-item">
+                            <div class="value">5</div>
+                            <div class="label">Total Tickets</div>
+                        </div>
+                        <div class="report-item">
+                            <div class="value">40%</div>
+                            <div class="label">Resueltos</div>
+                        </div>
+                        <div class="report-item">
+                            <div class="value">40%</div>
+                            <div class="label">En Progreso</div>
+                        </div>
+                        <div class="report-item">
+                            <div class="value">20%</div>
+                            <div class="label">Pendientes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <h3>👨‍💼 Desempeño de Técnicos</h3>
+                    <div class="report-grid">
+                        <div class="report-item">
+                            <div class="value">2</div>
+                            <div class="label">Juan Pérez</div>
+                        </div>
+                        <div class="report-item">
+                            <div class="value">1</div>
+                            <div class="label">María García</div>
+                        </div>
+                        <div class="report-item">
+                            <div class="value">2</div>
+                            <div class="label">Carlos López</div>
+                        </div>
+                        <div class="report-item">
+                            <div class="value">0</div>
+                            <div class="label">Ana Martínez</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <h3>⏱️ Tiempo Promedio de Resolución</h3>
+                    <div class="report-grid">
+                        <div class="report-item">
+                            <div class="value">2.4h</div>
+                            <div class="label">Promedio</div>
+                        </div>
+                        <div class="report-item">
+                            <div class="value">1h</div>
+                            <div class="label">Más Rápido</div>
+                        </div>
+                        <div class="report-item">
+                            <div class="value">4h</div>
+                            <div class="label">Más Lento</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TECHNICIANS TAB -->
+            <div id="technicians" class="technicians-section" style="display: none;">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Especialidad</th>
+                                <th>Tickets Activos</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Juan Pérez</strong></td>
+                                <td>juan.perez@huntech.com</td>
+                                <td>+34 600 123 456</td>
+                                <td>Soporte Técnico</td>
+                                <td><span class="badge">2</span></td>
+                                <td><span class="badge open">Disponible</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>María García</strong></td>
+                                <td>maria.garcia@huntech.com</td>
+                                <td>+34 601 234 567</td>
+                                <td>Instalaciones</td>
+                                <td><span class="badge">1</span></td>
+                                <td><span class="badge in-progress">Ocupado</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Carlos López</strong></td>
+                                <td>carlos.lopez@huntech.com</td>
+                                <td>+34 602 345 678</td>
+                                <td>Mantenimiento</td>
+                                <td><span class="badge">2</span></td>
+                                <td><span class="badge open">Disponible</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ana Martínez</strong></td>
+                                <td>ana.martinez@huntech.com</td>
+                                <td>+34 603 456 789</td>
+                                <td>Consultoría</td>
+                                <td><span class="badge">0</span></td>
+                                <td><span class="badge open">Disponible</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SETTINGS TAB -->
+            <div id="settings" class="settings-section" style="display: none;">
+                <div style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <h2 style="color: #2d5016; margin-bottom: 20px;">Configuración</h2>
+                    <div class="form-group">
+                        <label>Nombre de Empresa</label>
+                        <input type="text" value="Huntech Solutions" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Email de Contacto</label>
+                        <input type="email" value="admin@huntech.com" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" value="+34 900 123 456" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <button class="btn-primary" onclick="showNotification('Configuración guardada correctamente')">Guardar Cambios</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL PARA ASIGNAR TICKET -->
+    <div id="assignModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <h2>Asignar Ticket</h2>
+                <p id="ticketInfo"></p>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Técnico Disponible</label>
+                    <select id="technicianSelect">
+                        <option value="">Selecciona un técnico...</option>
+                        <option value="Juan Pérez">Juan Pérez - Soporte Técnico</option>
+                        <option value="María García">María García - Instalaciones</option>
+                        <option value="Carlos López">Carlos López - Mantenimiento</option>
+                        <option value="Ana Martínez">Ana Martínez - Consultoría</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nota (Opcional)</label>
+                    <textarea id="noteField" rows="3" placeholder="Añade notas adicionales para el técnico..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button class="btn-primary" onclick="confirmAssignment()">Asignar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // DATOS DE TICKETS
+        let tickets = [
+            {
+                id: 'TK-001',
+                description: 'Problema de conectividad en red',
+                client: 'Empresa ABC',
+                status: 'open',
+                priority: 'high',
+                assigned: 'Sin asignar',
+                date: '2024-01-18'
+            },
+            {
+                id: 'TK-002',
+                description: 'Instalación de servidor',
+                client: 'Empresa XYZ',
+                status: 'in-progress',
+                priority: 'medium',
+                assigned: 'Juan Pérez',
+                date: '2024-01-17'
+            },
+            {
+                id: 'TK-003',
+                description: 'Mantenimiento preventivo',
+                client: 'Empresa DEF',
+                status: 'open',
+                priority: 'low',
+                assigned: 'Sin asignar',
+                date: '2024-01-18'
+            },
+            {
+                id: 'TK-004',
+                description: 'Consultoría de seguridad',
+                client: 'Empresa GHI',
+                status: 'in-progress',
+                priority: 'high',
+                assigned: 'Carlos López',
+                date: '2024-01-16'
+            },
+            {
+                id: 'TK-005',
+                description: 'Configuración de backup',
+                client: 'Empresa JKL',
+                status: 'resolved',
+                priority: 'medium',
+                assigned: 'María García',
+                date: '2024-01-15'
+            }
+        ];
+
+        let currentTicketId = null;
+
+        // INICIALIZAR TABLA
+        function initTable() {
+            renderTable(tickets);
+        }
+
+        // RENDERIZAR TABLA
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            data.forEach(ticket => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="ticket-id">${ticket.id}</td>
+                    <td>${ticket.description}</td>
+                    <td>${ticket.client}</td>
+                    <td><span class="badge ${ticket.status}">${getStatusLabel(ticket.status)}</span></td>
+                    <td><span class="badge priority-${ticket.priority}">${getPriorityLabel(ticket.priority)}</span></td>
+                    <td>${ticket.assigned}</td>
+                    <td>
+                        <div class="btn-group">
+                            <button class="btn-primary" onclick="openAssignModal('${ticket.id}')">Asignar</button>
+                            <button class="btn-secondary" onclick="viewTicket('${ticket.id}')">Ver</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // FILTRAR TICKETS
+        function filterTickets(type = 'all') {
+            let filtered = tickets;
+
+            if (type && type !== 'all') {
+                filtered = tickets.filter(t => t.status === type);
+            } else {
+                const search = document.getElementById('searchInput')?.value.toLowerCase();
+                const status = document.getElementById('statusFilter')?.value;
+                const priority = document.getElementById('priorityFilter')?.value;
+
+                if (search) {
+                    filtered = filtered.filter(t => 
+                        t.id.toLowerCase().includes(search) || 
+                        t.description.toLowerCase().includes(search)
+                    );
+                }
+                if (status) {
+                    filtered = filtered.filter(t => t.status === status);
+                }
+                if (priority) {
+                    filtered = filtered.filter(t => t.priority === priority);
+                }
+            }
+
+            renderTable(filtered);
+            updateActiveTab(type);
+        }
+
+        // ACTUALIZAR TAB ACTIVA
+        function updateActiveTab(type) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (type && type !== 'all') {
+                event.target.classList.add('active');
+            } else {
+                document.querySelector('.tab-btn').classList.add('active');
+            }
+        }
+
+        // ABRIR MODAL DE ASIGNACIÓN
+        function openAssignModal(ticketId) {
+            currentTicketId = ticketId;
+            const ticket = tickets.find(t => t.id === ticketId);
+            document.getElementById('ticketInfo').textContent = `${ticket.id} - ${ticket.description}`;
+            document.getElementById('technicianSelect').value = '';
+            document.getElementById('noteField').value = '';
+            document.getElementById('assignModal').classList.add('active');
+        }
+
+        // CERRAR MODAL
+        function closeModal() {
+            document.getElementById('assignModal').classList.remove('active');
+            currentTicketId = null;
+        }
+
+        // CONFIRMAR ASIGNACIÓN
+        function confirmAssignment() {
+            const technician = document.getElementById('technicianSelect').value;
+            const note = document.getElementById('noteField').value;
+
+            if (!technician) {
+                alert('Por favor selecciona un técnico');
+                return;
+            }
+
+            const ticket = tickets.find(t => t.id === currentTicketId);
+            ticket.assigned = technician;
+            if (ticket.status === 'open') {
+                ticket.status = 'in-progress';
+            }
+
+            renderTable(tickets);
+            closeModal();
+            showNotification(`Ticket ${currentTicketId} asignado a ${technician}`);
+        }
+
+        // VER TICKET
+        function viewTicket(ticketId) {
+            const ticket = tickets.find(t => t.id === ticketId);
+            alert(`
+Ticket: ${ticket.id}
+Descripción: ${ticket.description}
+Cliente: ${ticket.client}
+Estado: ${getStatusLabel(ticket.status)}
+Prioridad: ${getPriorityLabel(ticket.priority)}
+Asignado a: ${ticket.assigned}
+Fecha: ${ticket.date}
+            `);
+        }
+
+        // CAMBIAR TAB
+        function switchTab(tabName) {
+            document.querySelectorAll('.dashboard-section, .tickets-section, .reports-section, .technicians-section, .settings-section').forEach(el => {
+                el.style.display = 'none';
+                el.classList.remove('active');
+            });
+
+            const tabElement = document.getElementById(tabName);
+            if (tabElement) {
+                tabElement.style.display = 'block';
+                if (tabElement.classList) {
+                    tabElement.classList.add('active');
+                }
+            }
+
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            if (tabName === 'tickets') {
+                initTable();
+            }
+        }
+
+        // MOSTRAR NOTIFICACIÓN
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // FUNCIONES AUXILIARES
+        function getStatusLabel(status) {
+            const labels = {
+                'open': 'Abierto',
+                'in-progress': 'En Progreso',
+                'resolved': 'Resuelto'
+            };
+            return labels[status] || status;
+        }
+
+        function getPriorityLabel(priority) {
+            const labels = {
+                'high': 'Alta',
+                'medium': 'Media',
+                'low': 'Baja'
+            };
+            return labels[priority] || priority;
+        }
+
+        // CERRAR MODAL AL CLICKEAR FUERA
+        window.onclick = function(event) {
+            const modal = document.getElementById('assignModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // INICIALIZAR
+        document.addEventListener('DOMContentLoaded', initTable);
+    </script>
+</body>
+</html>
